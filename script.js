@@ -13,7 +13,7 @@ $("#emailLink").textContent = `✉️ ${cfg.email || "midoxgym@gmail.com"}`;
 $("#whatsappLink").href = waUrl;
 $("#floatWhatsApp").href = waUrl;
 
-onst menu = document.querySelector(".menu-toggle");
+const menu = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
 
 menu.addEventListener("click", function () {
