@@ -13,15 +13,25 @@ $("#emailLink").textContent = `✉️ ${cfg.email || "midoxgym@gmail.com"}`;
 $("#whatsappLink").href = waUrl;
 $("#floatWhatsApp").href = waUrl;
 
-const menu = $(".menu-toggle");
-menu.addEventListener("click", () => {
-  const opened = $(".nav").classList.toggle("open");
-  menu.setAttribute("aria-expanded", String(opened));
-  menu.textContent = opened ? "✕" : "☰";
+onst menu = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".nav");
+
+menu.addEventListener("click", function () {
+    nav.classList.toggle("open");
+
+    const opened = nav.classList.contains("open");
+
+    menu.textContent = opened ? "✕" : "☰";
+    menu.setAttribute("aria-expanded", opened);
 });
-document.querySelectorAll(".nav a").forEach(a => a.addEventListener("click", () => {
-  $(".nav").classList.remove("open"); menu.setAttribute("aria-expanded", "false"); menu.textContent = "☰";
-}));
+
+nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function () {
+        nav.classList.remove("open");
+        menu.textContent = "☰";
+        menu.setAttribute("aria-expanded", "false");
+    });
+});
 
 document.querySelectorAll("[data-plan]").forEach(btn => btn.addEventListener("click", () => {
   const select = document.querySelector('select[name="plan"]');
